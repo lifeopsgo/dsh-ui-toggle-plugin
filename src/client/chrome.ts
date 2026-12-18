@@ -321,19 +321,20 @@ const PANEL_CSS = `
    ICON-ONLY ROWS. The row markup changed across the 0.2.x line: older shells
    put the row button directly in the nav and its label as the button's last
    SPAN child; current shells wrap the button in an entry DIV and render the
-   label only in the wide state. Both shapes put the glyph — and with it the
-   stable [data-slot="sidebar.panellist"] anchor — inside a SPAN that is a
-   direct child of the row button, and the label in a sibling SPAN that is
-   not. Every rule below therefore (a) climbs from the anchor to the nav,
-   (b) selects row buttons by "has a direct-child SPAN" (the hover-only pin
-   button has none), and (c) hides the direct-child SPAN that neither is the
-   aria-hidden glyph nor carries the anchor. That combination is independent
-   of the entry wrapper, of the label's position among siblings, and of the
-   shipped hash-scoped class names. */
+   label only in the wide state. 0.3.x adds a third direct-child SPAN — the
+   trailing slot for a plugin's own indicator — with a 31px min-width in the
+   shipped shelf; in icon-only mode it is not a glyph and widens the row from
+   34px to 65px (4 icons per line instead of 7 on a 264px sidebar). Every
+   rule below therefore (a) climbs from the anchor to the nav, (b) selects
+   row buttons by "has a direct-child SPAN" (the hover-only pin button has
+   none), and (c) hides every direct-child SPAN that is not the aria-hidden
+   glyph. That combination is independent of the entry wrapper, of the
+   label's position among siblings, and of the shipped hash-scoped class
+   names. */
 nav:has(button [data-slot="sidebar.panellist"]){flex-direction:row!important;flex-wrap:wrap!important;align-items:center;gap:2px}
 nav:has(button [data-slot="sidebar.panellist"]) > *{flex:0 0 auto!important;width:auto!important;min-width:0!important}
 nav:has(button [data-slot="sidebar.panellist"]) button:has(> span){width:auto!important;min-width:0!important;gap:0!important;padding:7px 6px!important;justify-content:center!important}
-nav:has(button [data-slot="sidebar.panellist"]) button:has(> span) > span:not([aria-hidden]):not(:has([data-slot])){display:none!important}
+nav:has(button [data-slot="sidebar.panellist"]) button:has(> span) > span:not([aria-hidden="true"]){display:none!important}
 /* The wide row carries a hover-only unpin control, absolutely positioned in a
    right gutter 38px wide. An icon-only row has no such gutter: at the stock
    28px the control paints 10px of its 16px body over the 16px icon, which is
@@ -344,7 +345,7 @@ nav:has(button [data-slot="sidebar.panellist"]) button:has(> span) > span:not([a
 nav:has(button [data-slot="sidebar.panellist"]) > * > button:not(:has(> span)){display:none!important}
 [data-sidebar-collapsed="true"] nav:has(button [data-slot="sidebar.panellist"]){flex-direction:column!important;flex-wrap:nowrap!important;gap:12px!important}
 [data-sidebar-collapsed="true"] nav:has(button [data-slot="sidebar.panellist"]) button:has(> span){padding:0!important;width:auto!important}
-[data-sidebar-collapsed="true"] nav:has(button [data-slot="sidebar.panellist"]) button:has(> span) > span:not([aria-hidden]):not(:has([data-slot])){display:inline!important}
+[data-sidebar-collapsed="true"] nav:has(button [data-slot="sidebar.panellist"]) button:has(> span) > span:not([aria-hidden="true"]){display:inline-flex!important}
 `.trim()
 
 const NEW_SESSION_CSS = `

@@ -32,18 +32,17 @@ Every switch applies **immediately** — no reload — and persists in this brow
 
 ## Compatible DSH versions
 
-The peer range `>=0.2.0-0 <0.3.0-0` admits **every DSH 0.2.x release** (pre-releases included): a new 0.2.x DSH needs no plugin update, and only a DSH 0.3.0 needs a fresh compatibility pass (the range excludes 0.3.0 and its pre-releases by design).
+The peer range `>=0.3.0-0` admits **every DSH 0.3.x release and later** (pre-releases included): a new 0.3.x DSH needs no plugin update.
 
 | DSH version | Status | How it was checked |
 | --- | --- | --- |
-| 0.2.2-rc.3 | supported | Typechecks (host + client), production build, 57 automated tests, `--frozen-lockfile` install, plus a per-surface contract check against the installed 0.2.2-rc.3 packages (slot keys, the negative-priority shadow mechanism, the launcher owner share, section props, CSS anchors, locale service signatures); the upgrade guides from 0.2.1-rc.5 to 0.2.2-rc.3 contain no break touching this plugin's surfaces |
-| 0.2.1-rc.2 | supported | Typechecks (host + client), production build, 57 automated tests, `--frozen-lockfile` install, and end-to-end browser verification of the switches against a live WebUI |
+| 0.3.0-rc.4 | supported | Typechecks (host + client), production build, 57 automated tests; every one of the eight switches, the self-check probes and the command-menu filter verified on an isolated instance; per-surface contract check against the installed 0.3.0 packages (slot keys, React 19, cordis 4.2) |
 
-This release makes no compatibility claim for DSH versions outside 0.2.x.
+This release makes no compatibility claim for DSH versions before 0.3.0.
 
 ## Quick start
 
-Requires **Node.js ^22.19.0 or ≥ 24.0.0** (same as DSH 0.2.x).
+Requires **Node.js ^22.19.0 or ≥ 24.0.0** (same as DSH 0.3.x).
 
 ```bash
 dsh plugin --profile web add github:lifeopsgo/dsh-ui-toggle-plugin#v1.1.0

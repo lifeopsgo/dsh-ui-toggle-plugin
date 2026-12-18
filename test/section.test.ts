@@ -1,6 +1,6 @@
 /**
  * Section suite for dsh-ui-toggle-plugin: renders the Settings configuration
- * page through the React 18 dispatcher harness and pins what the user sees —
+ * page through the React 19 dispatcher harness and pins what the user sees —
  * the heading and intro, all seven switch rows with their addressing-hook
  * classes, the switch accessible names, and that a click goes through
  * writePrefs so the live chrome follows. The dshui-row-* modifier classes are
@@ -15,11 +15,11 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { available, renderSection, userClick } from './render-harness.ts'
 
-test('the React 18 hook dispatcher is available', () => {
-  assert.ok(available, 'the dispatcher harness must install (React 19 removed the private internals)')
+test('the React 19 hook dispatcher is available', () => {
+  assert.ok(available, 'the dispatcher harness must install (React 19 moved the private internals)')
 })
 
-test('the section renders heading, intro and seven labelled switch rows', { skip: !available && 'needs the React 18 dispatcher' }, async () => {
+test('the section renders heading, intro and seven labelled switch rows', { skip: !available && 'needs the React 19 dispatcher' }, async () => {
   const { DEFAULT_PREFS } = await import('../src/client/prefs.ts')
 
   const t = (key: string): string => `T:${key}`
@@ -59,7 +59,7 @@ test('the section renders heading, intro and seven labelled switch rows', { skip
   }, 'default prefs keep every element visible until the user opts in')
 })
 
-test('a switch the shell no longer backs is called out in the section', { skip: !available && 'needs the React 18 dispatcher' }, async () => {
+test('a switch the shell no longer backs is called out in the section', { skip: !available && 'needs the React 19 dispatcher' }, async () => {
   const { resetHealth, scanHealth } = await import('../src/client/health.ts')
   const t = (key: string): string => `T:${key}`
   // Sidebar rendered, composer not: the sidebar switches are judgeable, the
@@ -93,7 +93,7 @@ test('a switch the shell no longer backs is called out in the section', { skip: 
   }
 })
 
-test('the section shows no banner when every anchor is present', { skip: !available && 'needs the React 18 dispatcher' }, async () => {
+test('the section shows no banner when every anchor is present', { skip: !available && 'needs the React 19 dispatcher' }, async () => {
   const { healthReport, resetHealth, scanHealth } = await import('../src/client/health.ts')
   const { PROBES } = await import('../src/client/health.ts')
   resetHealth()
@@ -110,7 +110,7 @@ test('the section shows no banner when every anchor is present', { skip: !availa
   }
 })
 
-test('clicking a switch goes through writePrefs and re-renders as on', { skip: !available && 'needs the React 18 dispatcher' }, async () => {
+test('clicking a switch goes through writePrefs and re-renders as on', { skip: !available && 'needs the React 19 dispatcher' }, async () => {
   const { onPrefsChanged, DEFAULT_PREFS } = await import('../src/client/prefs.ts')
 
   const heard: unknown[] = []
@@ -145,7 +145,7 @@ test('clicking a switch goes through writePrefs and re-renders as on', { skip: !
   }
 })
 
-test('flipping several switches without a re-render keeps every earlier flip', { skip: !available && 'needs the React 18 dispatcher' }, async () => {
+test('flipping several switches without a re-render keeps every earlier flip', { skip: !available && 'needs the React 19 dispatcher' }, async () => {
   const { onPrefsChanged, readPrefs, DEFAULT_PREFS, PREFS_KEY } = await import('../src/client/prefs.ts')
   const { store, storage } = (() => {
     const store = new Map<string, string>()
@@ -197,7 +197,7 @@ test('flipping several switches without a re-render keeps every earlier flip', {
   }
 })
 
-test('re-mounting the section shows what the chrome applies, not a stale snapshot', { skip: !available && 'needs the React 18 dispatcher' }, async () => {
+test('re-mounting the section shows what the chrome applies, not a stale snapshot', { skip: !available && 'needs the React 19 dispatcher' }, async () => {
   const { writePrefs, DEFAULT_PREFS } = await import('../src/client/prefs.ts')
   const originalStorage = (globalThis as { localStorage?: unknown }).localStorage
 

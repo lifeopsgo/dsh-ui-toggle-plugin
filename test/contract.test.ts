@@ -24,7 +24,7 @@ test('the package manifest carries the plugin display metadata the Plugin Manage
     devDependencies?: Record<string, string>
   }
   assert.equal(pkg.name, 'dsh-ui-toggle-plugin', 'the package must keep the plugin id as its name')
-  assert.equal(pkg.version, '1.4.0', 'the feedback-switch release is 1.4.0')
+  assert.equal(pkg.version, '1.5.0', 'the 0.3.x compatibility release is 1.5.0')
   assert.equal(pkg.private, true, 'a profile-local plugin must not be publishable')
 
   const expectedExports: Record<string, unknown> = {
@@ -46,23 +46,26 @@ test('the package manifest carries the plugin display metadata the Plugin Manage
   assert.equal(pkg.dsh?.client?.inject?.[0], '@deepseek-ai/dsh-client-locale',
     'the client inject list must lead with the locale service package')
 
-  // Peer ranges: the open range admits every 0.2.x DSH release, pre-releases
-  // included, so a DSH point release needs no plugin update; cordis ^4.0.4
-  // covers the 4.x line the 0.2.x GUI ships. devDependencies pin the version
-  // the peers gate last passed against.
+  // Peer ranges: the open range admits every 0.3.x DSH release, pre-releases
+  // included, so a DSH point release needs no plugin update. 0.3.0 moved the
+  // client to React 19 and cordis 4.2; devDependencies pin the version the
+  // peers gate last passed against.
   const expectedPeers: Record<string, string> = {
-    '@deepseek-ai/cordis': '^4.0.4',
-    '@deepseek-ai/dsh-client-locale': '>=0.2.0-0 <0.3.0-0',
-    '@deepseek-ai/dsh-client-ui-conversation': '>=0.2.0-0 <0.3.0-0',
-    '@deepseek-ai/dsh-client-ui-settings-general': '>=0.2.0-0 <0.3.0-0',
-    react: '^18.3.1',
+    '@deepseek-ai/cordis': '^4.2.1',
+    '@deepseek-ai/dsh-client-locale': '>=0.3.0-0',
+    '@deepseek-ai/dsh-client-ui-conversation': '>=0.3.0-0',
+    '@deepseek-ai/dsh-client-ui-settings-general': '>=0.3.0-0',
+    react: '^19.3.1',
   }
   for (const [name, range] of Object.entries(expectedPeers)) {
     assert.equal(pkg.peerDependencies?.[name], range, `peer ${name} must declare ${range}`)
   }
-  assert.equal(pkg.devDependencies?.['@deepseek-ai/cordis'], '4.1.0',
-    'the cordis devDependency must pin the version the live 0.2.x GUI runs so the peers gate keeps checking the real runtime line')
-  assert.equal(pkg.devDependencies?.react, '18.3.1', 'react must pin the same minor the GUI ships')
+  assert.equal(pkg.devDependencies?.['@deepseek-ai/cordis'], '4.2.1',
+    'the cordis devDependency must pin the version the live 0.3.x GUI runs so the peers gate keeps checking the real runtime line')
+  assert.equal(pkg.devDependencies?.react, '19.3.1', 'react must pin the same minor the GUI ships')
+  for (const name of ['@deepseek-ai/dsh-client-locale', '@deepseek-ai/dsh-client-ui-conversation', '@deepseek-ai/dsh-client-ui-settings-general']) {
+    assert.equal(pkg.devDependencies?.[name], '0.3.0-rc.4', `${name} must pin the 0.3.0 package the client now builds against`)
+  }
 })
 
 test('the cordis patch inserts exactly this plugin as a layer row', () => {
@@ -120,6 +123,6 @@ test('the lockfile pins the checked runtime and matches the manifest devDependen
   const lockPath = new URL('../pnpm-lock.yaml', import.meta.url)
   assert.ok(existsSync(lockPath), 'pnpm-lock.yaml must be committed so installs stay frozen')
   const lock = readFileSync(lockPath, 'utf8')
-  assert.match(lock, /'@deepseek-ai\/cordis@4\.1\.0'/, 'the lockfile must pin the cordis devDependency at 4.1.0')
-  assert.match(lock, /react@18\.3\.1/, 'the lockfile must pin react at 18.3.1')
+  assert.match(lock, /'@deepseek-ai\/cordis@4\.2\.1'/, 'the lockfile must pin the cordis devDependency at 4.2.1')
+  assert.match(lock, /react@19\.3\.1/, 'the lockfile must pin react at 19.3.1')
 })

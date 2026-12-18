@@ -11,9 +11,10 @@
  * which row class and accessible name, and that a click goes through
  * writePrefs. `userClick` supplies the element-tree equivalent of a click.
  *
- * React 18 exposes the dispatcher through a private internals object that
- * React 19 removed. `available` reports whether the hook dispatcher was
- * installed; the sentinel test in ./section.test.ts asserts it, so a React
+ * React 19 exposes the hook dispatcher behind its own internals object
+ * (`__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE.H`); the
+ * React 18 seat this harness used was removed. `available` reports whether that
+ * seat exists; the sentinel test in ./section.test.ts asserts it, so a React
  * bump fails loudly instead of skipping the render suite green.
  *
  * @module dsh-ui-toggle-plugin/test/render-harness
@@ -24,12 +25,10 @@ import { writeFileSync, mkdirSync } from 'node:fs'
 import React from 'react'
 
 const internals = (React as unknown as {
-  __SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED?: { ReactCurrentDispatcher?: { current: unknown } }
-}).__SECRET_INTERNALS_DO_NOT_USE_OR_YOU_WILL_BE_FIRED
+  __CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE?: { H?: unknown }
+}).__CLIENT_INTERNALS_DO_NOT_USE_OR_WARN_USERS_THEY_CANNOT_UPGRADE
 
-const dispatcherSeat = internals?.ReactCurrentDispatcher
-
-export const available = dispatcherSeat !== undefined
+export const available = internals !== undefined && 'H' in internals
 
 interface Scope { slots: unknown[]; idx: number }
 export interface Element { readonly tag: string; readonly props: Record<string, unknown>; readonly path: string }
@@ -46,8 +45,7 @@ function scopeFor(path: string): Scope {
   return scope
 }
 
-if (dispatcherSeat !== undefined) {
-  dispatcherSeat.current = {
+const dispatcher = {
     useState(init: unknown) {
       const scope = current as Scope
       const at = scope.idx++
@@ -67,7 +65,6 @@ if (dispatcherSeat !== undefined) {
     useEffect() {},
     useCallback(fn: unknown) { return fn },
     useMemo(fn: () => unknown) { return fn() },
-  }
 }
 
 let Section: ((props: unknown) => unknown) | null = null
@@ -181,11 +178,14 @@ export async function renderSection(props: unknown, keepState = false): Promise<
   if (!keepState) scopes.clear()
   const root = scopeFor('')
   const outer = current
+  const outerSeat = internals?.H
   current = root
   root.idx = 0
+  if (internals !== undefined) internals.H = dispatcher
   try {
     return toRendered(walk(render(props), '', [], 0))
   } finally {
     current = outer
+    if (internals !== undefined) internals.H = outerSeat
   }
 }

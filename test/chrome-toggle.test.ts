@@ -131,7 +131,7 @@ test('the New Session, collapse-toggle and placeholder rules hide their own elem
   // substring so a future rule that merely CONTAINS the selector cannot slip
   // past the button-pattern check below.
   const spanRules = [
-    'nav:has(button [data-slot="sidebar.panellist"]) button:has(> span) > span:not([aria-hidden]):not(:has([data-slot])){display:none!important}',
+    'nav:has(button [data-slot="sidebar.panellist"]) button:has(> span) > span:not([aria-hidden="true"]){display:none!important}',
     '[data-slot="conversation.input.permission"] button > span:not([aria-hidden]){display:none!important}',
   ]
   for (const spanRule of spanRules) {
@@ -194,8 +194,8 @@ test('panel layout CSS keeps rows tappable and collapses the rail', () => {
     'overflowing entries must wrap to the next line, not overflow')
   assert.match(chrome, /\[data-sidebar-collapsed="true"\]/,
     'the collapsed rail must be restored to the stock vertical layout')
-  assert.match(chrome, /button:has\(> span\) > span:not\(\[aria-hidden\]\):not\(:has\(\[data-slot\]\)\)\{display:none/,
-    'the wide-state label span must be hidden (a display:none span receives no events)')
+  assert.match(chrome, /button:has\(> span\) > span:not\(\[aria-hidden="true"\]\)\{display:none/,
+    'the wide-state label and trailing spans must be hidden (a display:none span receives no events)')
   // Icon-only rows: the row button is matched by "has a direct-child span", so
   // the shell may wrap it in an entry div — the shape current shells render —
   // without the rule going inert. The label is identified as the direct-child
@@ -203,7 +203,7 @@ test('panel layout CSS keeps rows tappable and collapses the rail', () => {
   // keeps the glyph (and every future occupant of that seat) visible.
   assert.match(chrome, /button:has\(> span\)\{width:auto!important;[^}]*gap:0!important/,
     'icon-only rows must collapse the label gap and size the button to its content')
-  assert.match(chrome, /\[data-sidebar-collapsed="true"\][^\n]*button:has\(> span\) > span:not\(\[aria-hidden\]\):not\(:has\(\[data-slot\]\)\)\{display:inline/,
+  assert.match(chrome, /\[data-sidebar-collapsed="true"\][^\n]*button:has\(> span\) > span:not\(\[aria-hidden="true"\]\)\{display:inline-flex/,
     'the collapsed rail must restore the stock vertical layout with its labels')
 })
 

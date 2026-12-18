@@ -4,6 +4,18 @@ All notable changes to this project are documented here.
 
 The project follows [Semantic Versioning](https://semver.org/).
 
+## [1.5.0] - 2026-12-18
+
+### Changed
+
+- **DSH 0.3.x support.** `peerDependencies` now read `>=0.3.0-0` for the three client packages, `@deepseek-ai/cordis` is `^4.2.1` and `react` is `^19.3.1`; devDependencies pin the `0.3.0-rc.4` client packages and `react` 19.3.1 / `@types/react` ~19.3.4. The old `>=0.2.0-0 <0.3.0-0` range made the 0.3.0 compatibility preflight refuse the plugin before it loaded. 0.3.0 moved the client to React 19 and cordis 4.2; the plugin's own typecheck is clean against them.
+- **The test harness runs on React 19.** React 18's `__SECRET_INTERNALS...ReactCurrentDispatcher` seat is gone; `test/render-harness.ts` installs its hook dispatcher through React 19's `__CLIENT_INTERNALS...H` and swaps it in only for the duration of a render. All 57 tests pass.
+- **The panel icon-only layout is compact again.** 0.3.0 renderers wrap list slot output in `[data-slot-item]` roots and the sidebar puts a third direct-child SPAN on every wide panel row: the trailing slot for a plugin's own indicator, carrying a 31px min-width. In icon-only mode it widened every entry from 34px to 65px, so a 264px sidebar fitted 4 icons per line with large gaps instead of 7. The label rule now hides every direct-child span that is not the `aria-hidden` glyph, which covers the trailing slot too; the collapsed rail restores its stock vertical layout.
+
+### Verified
+
+Live on an isolated 0.3.0-rc.4 instance (port 3091, fresh `DSH_HOME`): the plugin loads, the Settings section lists all eight switches with `data-health=ok` and no warning banner; each switch measured on its own (brand button hidden, launcher becomes 设置, panel list `flex-direction: row` with 34px entries and 7 per row, New Session row 38px → 0, toggle hidden, placeholder none, permission label none, `/` menu 63 rows without 反馈).
+
 ## [1.4.0] - 2026-11-25
 
 ### Added
